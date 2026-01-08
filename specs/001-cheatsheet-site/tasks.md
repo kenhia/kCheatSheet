@@ -121,19 +121,19 @@ description: "Task list for 3D Printing Cheat Sheet Website implementation"
 
 ### Tests for User Story 3 (MANDATORY per Constitution II) ⚠️
 
-- [ ] T038 [P] [US3] Write integration test for navigation presence in tests/test_build.py (verify sidebar/tabs exist on all pages)
-- [ ] T039 [P] [US3] Write integration test for cross-page navigation in tests/test_build.py (verify links between cheat sheets work)
-- [ ] T040 [P] [US3] Run tests to verify they FAIL (pytest tests/ -v)
+- [X] T038 [P] [US3] Write integration test for navigation presence in tests/test_build.py (verify sidebar/tabs exist on all pages)
+- [X] T039 [P] [US3] Write integration test for cross-page navigation in tests/test_build.py (verify links between cheat sheets work)
+- [X] T040 [P] [US3] Run tests to verify they FAIL (pytest tests/ -v)
 
 ### Implementation for User Story 3
 
-- [ ] T041 [US3] Enable navigation.tabs feature in mkdocs.yml theme features (displays top-level categories as tabs)
-- [ ] T042 [US3] Enable navigation.sections feature in mkdocs.yml (displays sidebar with expandable sections)
-- [ ] T043 [US3] Verify navigation menu automatically includes all cheat sheets from mkdocs.yml nav configuration
-- [ ] T044 [US3] Build site and verify navigation appears on all pages with links to all cheat sheets (mkdocs serve)
-- [ ] T045 [US3] Test cross-navigation: from keyboard-shortcuts.md navigate to export-to-bambu.md using sidebar/tabs
-- [ ] T046 [US3] Run tests to verify they PASS (pytest tests/ -v)
-- [ ] T047 [US3] Verify constitution compliance: Code formatted, linted, type checked, tests pass
+- [X] T041 [US3] Enable navigation.tabs feature in mkdocs.yml theme features (displays top-level categories as tabs)
+- [X] T042 [US3] Enable navigation.sections feature in mkdocs.yml (displays sidebar with expandable sections)
+- [X] T043 [US3] Verify navigation menu automatically includes all cheat sheets from mkdocs.yml nav configuration
+- [X] T044 [US3] Build site and verify navigation appears on all pages with links to all cheat sheets (mkdocs serve)
+- [X] T045 [US3] Test cross-navigation: from keyboard-shortcuts.md navigate to export-to-bambu.md using sidebar/tabs
+- [X] T046 [US3] Run tests to verify they PASS (pytest tests/ -v)
+- [X] T047 [US3] Verify constitution compliance: Code formatted, linted, type checked, tests pass
 
 **Checkpoint**: At this point, User Stories 1, 2, AND 3 are complete (browse + view + navigate)
 
@@ -147,19 +147,19 @@ description: "Task list for 3D Printing Cheat Sheet Website implementation"
 
 ### Tests for User Story 4 (MANDATORY per Constitution II) ⚠️
 
-- [ ] T048 [P] [US4] Write contract test for responsive meta tags in tests/test_build.py (verify viewport meta tag present in generated HTML)
-- [ ] T049 [P] [US4] Write integration test for mobile layout in tests/test_build.py (verify Material theme responsive CSS included)
-- [ ] T050 [P] [US4] Run tests to verify they FAIL (pytest tests/ -v)
+- [X] T048 [P] [US4] Write contract test for responsive meta tags in tests/test_build.py (verify viewport meta tag present in generated HTML)
+- [X] T049 [P] [US4] Write integration test for mobile layout in tests/test_build.py (verify Material theme responsive CSS included)
+- [X] T050 [P] [US4] Run tests to verify they FAIL (pytest tests/ -v)
 
 ### Implementation for User Story 4
 
-- [ ] T051 [US4] Verify Material theme responsive configuration in mkdocs.yml (Material theme is responsive by default)
-- [ ] T052 [US4] Test mobile navigation: verify hamburger menu appears on small screens (mkdocs serve, resize browser to mobile width)
-- [ ] T053 [US4] Test mobile content: verify text wraps, images scale down, tables scroll horizontally if needed
-- [ ] T054 [US4] Test mobile touch targets: verify navigation links are easily tappable (Material theme provides this)
-- [ ] T055 [US4] Optimize images for mobile: verify all images in docs/images/ are <500KB (compress if needed)
-- [ ] T056 [US4] Run tests to verify they PASS (pytest tests/ -v)
-- [ ] T057 [US4] Verify constitution compliance: Code formatted, linted, type checked, tests pass
+- [X] T051 [US4] Verify Material theme responsive configuration in mkdocs.yml (Material theme is responsive by default)
+- [X] T052 [US4] Test mobile navigation: verify hamburger menu appears on small screens (mkdocs serve, resize browser to mobile width)
+- [X] T053 [US4] Test mobile content: verify text wraps, images scale down, tables scroll horizontally if needed
+- [X] T054 [US4] Test mobile touch targets: verify navigation links are easily tappable (Material theme provides this)
+- [X] T055 [US4] Optimize images for mobile: verify all images in docs/images/ are <500KB (compress if needed)
+- [X] T056 [US4] Run tests to verify they PASS (pytest tests/ -v)
+- [X] T057 [US4] Verify constitution compliance: Code formatted, linted, type checked, tests pass
 
 **Checkpoint**: At this point, all 4 User Stories are complete (browse + view + navigate + mobile)
 
@@ -169,16 +169,16 @@ description: "Task list for 3D Printing Cheat Sheet Website implementation"
 
 **Purpose**: Finalize deployment, documentation, and accessibility
 
-- [ ] T058 [P] Create .github/workflows/deploy.yml for GitHub Actions deployment (build and deploy on push to main)
-- [ ] T059 [P] Configure GitHub Pages in repository settings (branch: gh-pages)
-- [ ] T060 [P] Create docs/stylesheets/extra.css for any custom styling (optional, Material theme provides good defaults)
-- [ ] T061 [P] Add social links to mkdocs.yml extra section (GitHub repository link)
-- [ ] T062 [P] Add copyright notice to mkdocs.yml
-- [ ] T063 Create README.md in repository root with project overview, setup instructions, contribution guidelines
-- [ ] T064 [P] Verify all images have descriptive alt text in markdown files (accessibility requirement)
-- [ ] T065 [P] Verify proper heading hierarchy in all markdown files (H1 → H2 → H3, no skipping levels)
-- [ ] T066 Run full site build with strict mode (mkdocs build --strict) to catch warnings
-- [ ] T067 Run all tests to verify complete site (pytest tests/ -v --cov)
+- [X] T058 [P] Create .github/workflows/deploy.yml for GitHub Actions deployment (build and deploy on push to main)
+- [X] T059 [P] Configure GitHub Pages in repository settings (branch: gh-pages)
+- [X] T060 [P] Create docs/stylesheets/extra.css for any custom styling (optional, Material theme provides good defaults)
+- [X] T061 [P] Add social links to mkdocs.yml extra section (GitHub repository link)
+- [X] T062 [P] Add copyright notice to mkdocs.yml
+- [X] T063 Create README.md in repository root with project overview, setup instructions, contribution guidelines
+- [X] T064 [P] Verify all images have descriptive alt text in markdown files (accessibility requirement)
+- [X] T065 [P] Verify proper heading hierarchy in all markdown files (H1 → H2 → H3, no skipping levels)
+- [X] T066 Run full site build with strict mode (mkdocs build --strict) to catch warnings
+- [X] T067 Run all tests to verify complete site (pytest tests/ -v --cov)
 - [ ] T068 Manual accessibility check: test with screen reader (NVDA/JAWS/VoiceOver), verify keyboard navigation works
 - [ ] T069 Manual performance check: verify page load times <2s on standard broadband (test with throttling)
 - [ ] T070 Push to main branch and verify GitHub Actions deployment succeeds

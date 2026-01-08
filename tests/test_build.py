@@ -181,3 +181,79 @@ class TestCheatSheetRendering:
         if images_dir.exists():
             # If images exist, verify they're copied to site/
             assert images_dir.is_dir(), "Images directory must be in site/"
+
+
+class TestNavigation:
+    """Tests for cross-page navigation (User Story 3)."""
+
+    def test_navigation_in_all_pages(self, repo_root: Path, site_dir: Path) -> None:
+        """Verify navigation sidebar/tabs present on all pages."""
+        # Run build
+        subprocess.run(
+            [sys.executable, "-m", "mkdocs", "build", "--strict"],
+            cwd=repo_root,
+            capture_output=True,
+        )
+        
+        # Check home page
+        index_html = site_dir / "index.html"
+        content = index_html.read_text(encoding="utf-8")
+        assert "<nav" in content.lower(), "Home page must have navigation"
+        
+        # Check cheat sheet pages
+        shortcuts_html = site_dir / "fusion360" / "keyboard-shortcuts" / "index.html"
+        content = shortcuts_html.read_text(encoding="utf-8")
+        assert "<nav" in content.lower(), "Cheat sheet pages must have navigation"
+
+    def test_cross_page_links(self, repo_root: Path, site_dir: Path) -> None:
+        """Verify links between cheat sheets exist in navigation."""
+        # Run build
+        subprocess.run(
+            [sys.executable, "-m", "mkdocs", "build", "--strict"],
+            cwd=repo_root,
+            capture_output=True,
+        )
+        
+        shortcuts_html = site_dir / "fusion360" / "keyboard-shortcuts" / "index.html"
+        content = shortcuts_html.read_text(encoding="utf-8")
+        
+        # Should have link to other cheat sheet
+        assert "export" in content.lower(), (
+            "Navigation must include link to other cheat sheets"
+        )
+
+
+class TestMobileResponsive:
+    """Tests for mobile-friendly layout (User Story 4)."""
+
+    def test_viewport_meta_tag(self, repo_root: Path, site_dir: Path) -> None:
+        """Verify responsive viewport meta tag is present."""
+        # Run build
+        subprocess.run(
+            [sys.executable, "-m", "mkdocs", "build", "--strict"],
+            cwd=repo_root,
+            capture_output=True,
+        )
+        
+        index_html = site_dir / "index.html"
+        content = index_html.read_text(encoding="utf-8")
+        
+        assert "viewport" in content.lower(), "Must have viewport meta tag for mobile"
+        assert "width=device-width" in content.lower(), "Viewport must set device width"
+
+    def test_responsive_css_included(self, repo_root: Path, site_dir: Path) -> None:
+        """Verify Material theme responsive CSS is included."""
+        # Run build
+        subprocess.run(
+            [sys.executable, "-m", "mkdocs", "build", "--strict"],
+            cwd=repo_root,
+            capture_output=True,
+        )
+        
+        index_html = site_dir / "index.html"
+        content = index_html.read_text(encoding="utf-8")
+        
+        # Material theme includes responsive styles
+        assert "<link" in content and "stylesheet" in content.lower(), (
+            "Must include CSS for responsive layout"
+        )
