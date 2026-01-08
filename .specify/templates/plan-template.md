@@ -31,7 +31,14 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+This feature MUST comply with all core principles:
+
+- [ ] **Code Quality Standards (I)**: Modular design planned, code review workflow established, linting/type checking configured
+- [ ] **Test-Driven Development (II)**: TDD approach confirmed, test types identified (unit/integration/contract), 80%+ coverage target set
+- [ ] **User Experience Consistency (III)**: Design patterns documented, accessibility requirements identified, error handling approach defined
+- [ ] **Performance Requirements (IV)**: Response time targets specified (<100ms feedback, <1s completion), resource budgets defined, monitoring approach planned
+
+Any principle violations MUST be justified in "Complexity Tracking" section below.
 
 ## Project Structure
 
