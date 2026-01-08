@@ -28,12 +28,12 @@ description: "Task list for 3D Printing Cheat Sheet Website implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create MkDocs project structure (docs/, mkdocs.yml, requirements.txt, .gitignore)
-- [ ] T002 Install Python dependencies (mkdocs>=1.5.0, mkdocs-material>=9.0.0) via requirements.txt
-- [ ] T003 [P] Create mkdocs.yml with site metadata and Material theme configuration
-- [ ] T004 [P] Create docs/index.md placeholder home page
-- [ ] T005 [P] Create docs/images/ directory structure (fusion360/, shared/ subdirectories)
-- [ ] T006 [P] Create tests/ directory with __init__.py
+- [X] T001 Create MkDocs project structure (docs/, mkdocs.yml, requirements.txt, .gitignore)
+- [X] T002 Install Python dependencies (mkdocs>=1.5.0, mkdocs-material>=9.0.0) via requirements.txt
+- [X] T003 [P] Create mkdocs.yml with site metadata and Material theme configuration
+- [X] T004 [P] Create docs/index.md placeholder home page
+- [X] T005 [P] Create docs/images/ directory structure (fusion360/, shared/ subdirectories)
+- [X] T006 [P] Create tests/ directory with __init__.py
 
 ---
 
@@ -43,13 +43,13 @@ description: "Task list for 3D Printing Cheat Sheet Website implementation"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T007 Configure markdown extensions in mkdocs.yml (tables, admonition, pymdownx.superfences, pymdownx.tabbed, attr_list, md_in_html)
-- [ ] T008 [P] Configure Material theme features in mkdocs.yml (navigation.instant, navigation.tabs, navigation.sections, search.highlight, content.code.copy)
-- [ ] T009 [P] Configure search plugin in mkdocs.yml
-- [ ] T010 [P] Set up Python linting configuration (create pyproject.toml with ruff/pylint settings)
-- [ ] T011 [P] Set up type checking configuration (create mypy.ini or pyproject.toml [tool.mypy])
-- [ ] T012 Create pytest configuration in tests/conftest.py for contract and integration tests
-- [ ] T013 Verify mkdocs build runs successfully with empty site (mkdocs build --strict)
+- [X] T007 Configure markdown extensions in mkdocs.yml (tables, admonition, pymdownx.superfences, pymdownx.tabbed, attr_list, md_in_html)
+- [X] T008 [P] Configure Material theme features in mkdocs.yml (navigation.instant, navigation.tabs, navigation.sections, search.highlight, content.code.copy)
+- [X] T009 [P] Configure search plugin in mkdocs.yml
+- [X] T010 [P] Set up Python linting configuration (create pyproject.toml with ruff/pylint settings)
+- [X] T011 [P] Set up type checking configuration (create mypy.ini or pyproject.toml [tool.mypy])
+- [X] T012 Create pytest configuration in tests/conftest.py for contract and integration tests
+- [X] T013 Verify mkdocs build runs successfully with empty site (mkdocs build --strict)
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -65,20 +65,20 @@ description: "Task list for 3D Printing Cheat Sheet Website implementation"
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation (Red-Green-Refactor cycle)**
 
-- [ ] T014 [P] [US1] Write contract test for home page structure in tests/test_site_structure.py (verify docs/index.md exists, has H1 heading)
-- [ ] T015 [P] [US1] Write contract test for cheat sheet listing format in tests/test_site_structure.py (verify index.md links to cheat sheets with descriptions)
-- [ ] T016 [P] [US1] Write integration test for home page build in tests/test_build.py (verify site/index.html generated correctly)
-- [ ] T017 [P] [US1] Run tests to verify they FAIL (pytest tests/ -v)
+- [X] T014 [P] [US1] Write contract test for home page structure in tests/test_site_structure.py (verify docs/index.md exists, has H1 heading)
+- [X] T015 [P] [US1] Write contract test for cheat sheet listing format in tests/test_site_structure.py (verify index.md links to cheat sheets with descriptions)
+- [X] T016 [P] [US1] Write integration test for home page build in tests/test_build.py (verify site/index.html generated correctly)
+- [X] T017 [P] [US1] Run tests to verify they FAIL (pytest tests/ -v)
 
 ### Implementation for User Story 1
 
-- [ ] T018 [US1] Write docs/index.md with site title, description, and placeholder for cheat sheet links
-- [ ] T019 [P] [US1] Create docs/fusion360/ directory for category
-- [ ] T020 [P] [US1] Add navigation configuration to mkdocs.yml nav section with Home and Fusion 360 category
-- [ ] T021 [US1] Update docs/index.md with manual links to initial cheat sheets (F360 keyboard shortcuts, F360 export workflow) with summaries
-- [ ] T022 [US1] Build site locally (mkdocs serve) and verify home page displays catalog
-- [ ] T023 [US1] Run tests to verify they PASS (pytest tests/test_site_structure.py tests/test_build.py -v)
-- [ ] T024 [US1] Verify constitution compliance: Code formatted (ruff format .), linted (ruff check .), type checked (mypy .), unit tests pass
+- [X] T018 [US1] Write docs/index.md with site title, description, and placeholder for cheat sheet links
+- [X] T019 [P] [US1] Create docs/fusion360/ directory for category
+- [X] T020 [P] [US1] Add navigation configuration to mkdocs.yml nav section with Home and Fusion 360 category
+- [X] T021 [US1] Update docs/index.md with manual links to initial cheat sheets (F360 keyboard shortcuts, F360 export workflow) with summaries
+- [X] T022 [US1] Build site locally (mkdocs serve) and verify home page displays catalog
+- [X] T023 [US1] Run tests to verify they PASS (pytest tests/test_site_structure.py tests/test_build.py -v)
+- [X] T024 [US1] Verify constitution compliance: Code formatted (ruff format .), linted (ruff check .), type checked (mypy .), unit tests pass
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently (home page with catalog works)
 
@@ -92,22 +92,22 @@ description: "Task list for 3D Printing Cheat Sheet Website implementation"
 
 ### Tests for User Story 2 (MANDATORY per Constitution II) ⚠️
 
-- [ ] T025 [P] [US2] Write contract test for markdown files in tests/test_site_structure.py (verify required frontmatter, H1 heading, valid markdown)
-- [ ] T026 [P] [US2] Write contract test for image references in tests/test_site_structure.py (verify all image paths resolve to existing files)
-- [ ] T027 [P] [US2] Write integration test for cheat sheet rendering in tests/test_build.py (verify HTML generated for each markdown file with proper formatting)
-- [ ] T028 [P] [US2] Run tests to verify they FAIL (pytest tests/ -v)
+- [X] T025 [P] [US2] Write contract test for markdown files in tests/test_site_structure.py (verify required frontmatter, H1 heading, valid markdown)
+- [X] T026 [P] [US2] Write contract test for image references in tests/test_site_structure.py (verify all image paths resolve to existing files)
+- [X] T027 [P] [US2] Write integration test for cheat sheet rendering in tests/test_build.py (verify HTML generated for each markdown file with proper formatting)
+- [X] T028 [P] [US2] Run tests to verify they FAIL (pytest tests/ -v)
 
 ### Implementation for User Story 2
 
-- [ ] T029 [P] [US2] Create docs/fusion360/keyboard-shortcuts.md with frontmatter (title, description) and content (navigation shortcuts, modeling shortcuts, tips sections with tables)
-- [ ] T030 [P] [US2] Create docs/fusion360/export-to-bambu.md with frontmatter and content (multi-step workflow with prerequisites, steps 1-6, troubleshooting, best practices)
-- [ ] T031 [P] [US2] Add sample images to docs/images/fusion360/ directory (screenshots for keyboard shortcuts, export dialog images for workflow)
-- [ ] T032 [P] [US2] Reference images in keyboard-shortcuts.md using markdown image syntax with relative paths
-- [ ] T033 [P] [US2] Reference images in export-to-bambu.md with step-by-step screenshots
-- [ ] T034 [US2] Update mkdocs.yml nav section to include both cheat sheets under Fusion 360 category
-- [ ] T035 [US2] Build site and verify markdown renders correctly (mkdocs serve, check formatting, images, tables, admonitions)
-- [ ] T036 [US2] Run tests to verify they PASS (pytest tests/ -v)
-- [ ] T037 [US2] Verify constitution compliance: Code formatted, linted, type checked, tests pass
+- [X] T029 [P] [US2] Create docs/fusion360/keyboard-shortcuts.md with frontmatter (title, description) and content (navigation shortcuts, modeling shortcuts, tips sections with tables)
+- [X] T030 [P] [US2] Create docs/fusion360/export-to-bambu.md with frontmatter and content (multi-step workflow with prerequisites, steps 1-6, troubleshooting, best practices)
+- [X] T031 [P] [US2] Add sample images to docs/images/fusion360/ directory (screenshots for keyboard shortcuts, export dialog images for workflow)
+- [X] T032 [P] [US2] Reference images in keyboard-shortcuts.md using markdown image syntax with relative paths
+- [X] T033 [P] [US2] Reference images in export-to-bambu.md with step-by-step screenshots
+- [X] T034 [US2] Update mkdocs.yml nav section to include both cheat sheets under Fusion 360 category
+- [X] T035 [US2] Build site and verify markdown renders correctly (mkdocs serve, check formatting, images, tables, admonitions)
+- [X] T036 [US2] Run tests to verify they PASS (pytest tests/ -v)
+- [X] T037 [US2] Verify constitution compliance: Code formatted, linted, type checked, tests pass
 
 **Checkpoint**: At this point, User Stories 1 AND 2 are both complete (browse catalog + view rendered content)
 

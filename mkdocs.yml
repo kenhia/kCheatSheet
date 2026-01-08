@@ -1,0 +1,64 @@
+site_name: kCheatSheet - 3D Printing References
+site_description: Quick reference guides for Fusion 360, Bambu Studio, and 3D printing tools
+site_author: kCheatSheet
+site_url: https://kcheatsheet.com
+
+# Repository information
+repo_url: https://github.com/yourusername/kCheatSheet
+repo_name: GitHub
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  
+  # Color scheme
+  palette:
+    primary: indigo
+    accent: blue
+  
+  # Feature toggles
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - search.share
+    - content.code.copy
+
+# Plugins
+plugins:
+  - search:
+      separator: '[\s\-\.]+'
+
+# Markdown Extensions
+markdown_extensions:
+  - tables
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - attr_list
+  - md_in_html
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+# Navigation Structure
+nav:
+  - Home: index.md
+  - Fusion 360:
+      - Keyboard Shortcuts: fusion360/keyboard-shortcuts.md
+      - Export to Bambu Studio: fusion360/export-to-bambu.md
+
+# Extra Configuration
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/yourusername/kCheatSheet
+
+# Copyright notice
+copyright: Copyright &copy; 2026 kCheatSheet
