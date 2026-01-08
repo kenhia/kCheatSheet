@@ -34,7 +34,7 @@ site_author: Your Name
 site_url: https://kcheatsheet.com
 
 # Repository information (optional, enables "Edit on GitHub" links)
-repo_url: https://github.com/yourusername/kCheatSheet
+repo_url: https://github.com/kenhia/kCheatSheet
 repo_name: GitHub
 edit_uri: edit/main/docs/
 
@@ -94,7 +94,7 @@ extra:
   # Social links in footer
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/yourusername/kCheatSheet
+      link: https://github.com/kenhia/kCheatSheet
   
   # Analytics (optional)
   # analytics:

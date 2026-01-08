@@ -423,7 +423,7 @@ jobs:
 3. Branch: **gh-pages** (created automatically by workflow)
 4. Click **Save**
 
-**Your site will be live at**: `https://yourusername.github.io/kCheatSheet`
+**Your site will be live at**: `https://kenhia.github.io/kCheatSheet`
 
 ### Option 2: Netlify
 
@@ -497,7 +497,7 @@ theme:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/yourusername/kCheatSheet
+      link: https://github.com/kenhia/kCheatSheet
     - icon: fontawesome/brands/twitter
       link: https://twitter.com/yourhandle
 ```

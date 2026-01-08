@@ -27,7 +27,7 @@ Quick reference guides for 3D printing tools and workflows. Built with [MkDocs](
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/yourusername/kCheatSheet.git
+   git clone https://github.com/kenhia/kCheatSheet.git
    cd kCheatSheet
    ```
 
@@ -169,7 +169,7 @@ kCheatSheet/
    - Build the site
    - Deploy to GitHub Pages
 
-4. **Access your site** at: `https://yourusername.github.io/kCheatSheet/`
+4. **Access your site** at: `https://kenhia.github.io/kCheatSheet/`
 
 ### Manual Deployment
 
@@ -232,8 +232,8 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## Support
 
-- **Issues**: [GitHub Issues](https://github.com/yourusername/kCheatSheet/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/yourusername/kCheatSheet/discussions)
+- **Issues**: [GitHub Issues](https://github.com/kenhia/kCheatSheet/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/kenhia/kCheatSheet/discussions)
 
 ---
 
