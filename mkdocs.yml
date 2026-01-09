@@ -53,6 +53,8 @@ nav:
   - Fusion 360:
       - Keyboard Shortcuts: fusion360/keyboard-shortcuts.md
       - Export to Bambu Studio: fusion360/export-to-bambu.md
+      - Export to Bambu Studio (Advanced): fusion360/export-to-bambu-advanced.md
+      - Save As Mesh Dialog Settings: fusion360/save-as-mesh-dialog-settings.md
 
 # Extra Configuration
 extra:

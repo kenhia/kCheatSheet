@@ -1,175 +1,114 @@
 ---
 title: Export Fusion 360 to Bambu Studio
-description: Step-by-step workflow for exporting models from Fusion 360 to Bambu Studio for 3D printing
+description: Basic Steps to export Model to Bambu Studio and Print
 ---
 
 # Export Fusion 360 to Bambu Studio Workflow
 
-Complete guide for preparing and exporting your Fusion 360 models for 3D printing with Bambu Studio.
+Guide for preparing and exporting your Fusion 360 models for 3D printing with Bambu Studio.
+
+This focuses on a F360 design that has only a single body. It will work for designs with more, but trying to keep this cheat sheet simple, but complete.
 
 ## Overview
 
-This workflow covers the complete process from finishing your design in Fusion 360 through preparing it for slicing in Bambu Studio.
+This workflow covers the process from Fusion 360 -> Bambu Studio -> Printing
 
-## Prerequisites
+## Exporting the Model
 
-Before starting the export process:
+You've got your design to where you want to print the body. You need to `Right-Click` one of the Parent, Component, or Body. All three will work, but I generally will use the "Component".
 
-- ✅ Model is complete and all bodies are solid
-- ✅ No overlapping or intersecting bodies
-- ✅ Units are set correctly (File > Document Settings)
-- ✅ Model dimensions are appropriate for your printer's build volume
-- ✅ Bambu Studio is installed and configured
+!!! note
+    The default name that F360 will pick for saving the model will be different depending on which you use.
+    For the example below, the name will be
+    - **Parent**: `Something v1`
+    - **Component**: `Thing`
+    - **Body**: `Body1`
 
-## Step 1: Verify Model Integrity
+![Parent/Component/Body](../images/fusion360/thing1.png){ width="600" }
 
-Check your model before export to avoid issues:
+### Save As Mesh (Menu item)
 
-1. **Inspect > Inspect** to check for gaps or holes
-2. Verify all bodies show solid volume (not surface/mesh)
-3. Combine separate bodies if needed (**Modify > Combine**)
-4. Check scale - use **Inspect** tool to measure critical dimensions
+`Right-Click` of the **Component** ("Thing:1" in example) will bring up a context menu that will include
+`Save As Mesh`.
 
-!!! warning "Common Issues"
-    - Bodies must be solid, not surface models
-    - Check for tiny gaps between features
-    - Verify wall thickness meets printer minimum (typically 0.4mm+)
+![Save As Mesh](../images/fusion360/thing-saveasmesh.png)
 
-## Step 2: Orient for Printing
+### Save As Mesh (Dialog)
 
-Position your model for optimal printing:
+You shouldn't have to change anything in this dialog (unless you followed some YouTuber's advice and fouled thing up 😀), but you can check my settings if you need to: [Save As Mesh Dialog Settings](save-as-mesh-dialog-settings.md).
 
-1. Consider which face should be bottom (bed contact)
-2. Minimize overhangs >45° if possible
-3. Orient large flat surfaces parallel to bed
-4. Use **Transform** tool if needed to reposition
+Usually, you'll just need to click `OK` here.
 
-!!! tip "Orientation Matters"
-    Good orientation reduces support material and improves surface quality. Think about how it will print layer-by-layer!
+!!! note
+    I'll try to get a cheat sheet up about saving multiple bodies before you actually need it. Generally I only do that when I've got a lot of bodies and I'm taking a short cut or the bodies are for a multi-color print.
 
-## Step 3: Export as STL
+![Save As Mesh Dialog](../images/fusion360/thing-meshdialog.png)
 
-STL is the standard format for 3D printing:
+### Save As (Dialog)
 
-1. Right-click component in browser
-2. Select **Save As STL**
-3. **Dialog options:**
-   - Format: **Binary** (smaller file size)
-   - Refinement: **High** for detailed models, **Medium** for simple geometry
-   - Structure: **One File** unless splitting parts
-4. Choose save location
-5. Click **OK**
+After clicking `OK` in the small dialog, a bigger `Save As` dialog will come up.
 
-!!! note "File Size vs Quality"
-    - **High refinement**: Smooth curves, larger files (use for final prints)
-    - **Medium refinement**: Good balance for most prints
-    - **Low refinement**: Only for simple/draft models
+Check to make sure it's doing what you want it to:
 
-### Export Settings Explained
+1. Under `Name:` (red box) it should have the name to save to, change if desired
+1. The checkbox (left side of yellow box) next to `Save to my computer` should be checked
+1. The path (right side of yellow box) should be your STL folder
+    - If the path is wrong, you can click the ellipsis (yellow arrow) and change it
 
-| Setting | Recommended | Why |
-|---------|-------------|-----|
-| **Format** | Binary | Smaller file size, faster loading |
-| **Refinement** | High | Smooth curved surfaces |
-| **Structure** | One File | Easier to manage single part |
-| **Units** | Millimeters | Standard for 3D printing |
+Then click the `Save` button. If you have already saved an STL with this name it will ask if you want to overwrite it. If you are making updates, then you probably want to overwrite it. If you don't want to overwrite, you can change the name by clicking `No` then editing the name (red box) and clicking `Save` again.
 
-## Step 4: Import to Bambu Studio
+![Save As Dialog](../images/fusion360/save-to-mesh-save-as.png)
 
-Open your STL in Bambu Studio:
+## Start Bambu Studio
 
-1. Launch Bambu Studio
-2. **File > Import > Import STL** (or drag and drop)
-3. Locate your exported STL file
-4. Click **Open**
+Start Bambu Studio by clicking its green icon in the taskbar (at the bottom of your screen). Once it comes up, click on the `Prepare` tab at the top.
 
-The model will appear on the virtual build plate.
+![Select Prepare Tab](../images/fusion360/bambu-studio-clickprepare.png)
 
-## Step 5: Final Checks in Bambu Studio
+You will see a build plate in the main window and settings on the left.
 
-Before slicing, verify everything looks correct:
+![Prepare Tab](../images/fusion360/bambu-studio-prepare1.png)
 
-### Position & Scale
-- Model is on build plate (not floating)
-- Correct size - use **Scale** tool if needed
-- Proper orientation - rotate if necessary
+Note: you should see `Bambu Lab H2S` not `...H2D`
 
-### Visual Inspection
-- Zoom in to check fine details rendered correctly
-- Look for missing faces or errors (shows as gaps)
-- Verify no unexpected geometry artifacts
+If needed you can:
 
-!!! warning "Scale Verification"
-    Always double-check dimensions! Use **Measure** tool in Bambu Studio to verify critical measurements match your Fusion 360 design.
+* `Sync Info` (red box) - recommend that for the filaments you use "Overwrite"
+* Change the build plate (blue box)
+* Switch between normal or strong (yellow box)...you want one of the two "User Presets"
 
-## Step 6: Configure Print Settings
+## Import the Model
 
-Now you're ready to slice:
+Open file explorer (the yellow file folder in your taskbar at the bottom of the screen). Navigate to your STL folder (there is a quick link on the left-navigation area).
 
-1. Select appropriate **print profile** for your printer
-2. Choose **layer height** (0.2mm is good default)
-3. Set **infill density** based on strength needs (15-20% typical)
-4. Enable **supports** if model has overhangs
-5. Preview sliced model before printing
+If the model you want to print is the last one you saved, it should be at the top. You can check you have the right one by clicking it and looking at the preview in the file folder. Once you have the model you want to print, drag the file into Bambu Studio. You'll see a white box, let go of the mouse.
 
-## Troubleshooting
+![Copy model into Bambu Studio](../images/fusion360/copy-model.png)
 
-### Model appears tiny/huge in Bambu Studio
+## Tweaking the Model
 
-**Cause**: Unit mismatch between Fusion 360 and slicer  
-**Fix**: Check units in Fusion 360 (**Document Settings**) before export
+The model will be selected, but if you click you may deselect it. Easy enough, just click it again to select it.
 
-### Holes or gaps visible in sliced preview
+Once selected you can:
 
-**Cause**: Non-manifold geometry or surface defects in original model  
-**Fix**: Return to Fusion 360, run **Inspect** tool, repair errors
+1. `Change Color` - Type the number that corresponds to the filament that you want to use.
+1. `Scale the model` - Click "Scale (S)" icon at the top (yellow arrow)
+1. `Put a different face down` - Click "Lay on Face (F)" icon at the top (red arrow) 
 
-### Support material everywhere
+You can also add another plate to put more models on (blue arrow)
 
-**Cause**: Poor orientation for printing  
-**Fix**: Rotate model in Bambu Studio to reduce overhangs, or redesign in Fusion 360
+![Tweaking the Model](../images/fusion360/bambu-studio-modelops.png)
 
-### File won't import
+## Slice and Print
 
-**Cause**: Corrupted export or unsupported format  
-**Fix**: Re-export from Fusion 360 as **Binary STL** with **High** refinement
+The easy part! Click `Slice Plate`. Bambu Studio will slice the model **and change you to the Preview tab**. If you want to make changes, you will need to go back to the `Prepare` tab!
 
-## Best Practices
+After the slice completes, you can click `Print plate`
 
-!!! tip "Workflow Tips"
-    - **Name files clearly**: Include version number and date
-    - **Save multiple orientations**: Export STL in different positions to compare
-    - **Keep source files**: Always retain your Fusion 360 .f3d file
-    - **Test prints**: Do a small test print before scaling up
+!!! note
+    If you have multiple plates, both "Slice Plate" and "Print Plate" act on the selected plate (the darker one). To select a different plate, just click on it anywhere *other* than where there is a model.
 
-## Print-Ready Checklist
+## Links and More
 
-Before hitting print, verify:
-
-- [ ] Model dimensions are correct (measured in Bambu Studio)
-- [ ] Orientation minimizes supports
-- [ ] No errors/warnings in slicer
-- [ ] Print time and material usage are acceptable
-- [ ] Appropriate layer height for detail level
-- [ ] Supports enabled where needed
-- [ ] First layer settings tuned for your build plate
-
-## Advanced: Multi-Part Assemblies
-
-For designs with multiple components:
-
-1. In Fusion 360, export each body as separate STL
-2. Import all STLs into Bambu Studio
-3. Arrange on build plate for efficient printing
-4. Consider which parts need supports
-5. Use different profiles if parts require different settings
-
-## Useful Resources
-
-- [Bambu Studio Documentation](https://wiki.bambulab.com/en/software/bambu-studio)
-- [3D Printing Support Strategy Guide](https://wiki.bambulab.com/en/software/bambu-studio/support)
-- [Fusion 360 3D Printing Resources](https://help.autodesk.com/view/fusion360/ENU/?guid=GUID-3D-PRINT)
-
----
-
-*Last updated: 2026-01-07*
+* AI wrote a more detailed version of this operation, I haven't reviewed/tested it, but my quick glance showed that it had some good stuff in it (for later). It can be found here: [Export Fusion 360 to Bambu Studio (Advanced)](./export-to-bambu-advanced.md)
+* My settings for the "Save As Mesh" dialog: [Save as Mesh Dialog Settings](./save-as-mesh-dialog-settings.md)

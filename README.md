@@ -1,5 +1,7 @@
 # kCheatSheet - 3D Printing Reference Site
 
+> My primary use for this repo is to make some guides for my Dad. The content is geared towards his needs and environment. This was also an experiment of how quick I could throw the framework together using Copilot and `speckit` (about 90 minutes start to initial publish).
+
 Quick reference guides for 3D printing tools and workflows. Built with [MkDocs](https://www.mkdocs.org/) and [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
 
 ## Features
