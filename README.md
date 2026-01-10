@@ -2,6 +2,8 @@
 
 > My primary use for this repo is to make some guides for my Dad. The content is geared towards his needs and environment. This was also an experiment of how quick I could throw the framework together using Copilot and `speckit` (about 90 minutes start to initial publish).
 
+> While this project doesn't use any "real" code (it does have some test code), it leverages Python to pull in `MkDocs` and `MkDocs-Material`. A friend asked me to convert the project to use `uv` to make it better align with workflows that we both share.
+
 Quick reference guides for 3D printing tools and workflows. Built with [MkDocs](https://www.mkdocs.org/) and [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
 
 ## Features
@@ -16,14 +18,16 @@ Quick reference guides for 3D printing tools and workflows. Built with [MkDocs](
 ## Available Cheat Sheets
 
 ### Fusion 360
-- **[Keyboard Shortcuts](docs/fusion360/keyboard-shortcuts.md)** - Essential shortcuts for navigation, modeling, and sketching
-- **[Export to Bambu Studio](docs/fusion360/export-to-bambu.md)** - Complete workflow for 3D printing preparation
+- **[Keyboard Shortcuts](docs/fusion360/keyboard-shortcuts.md)** - Essential keyboard shortcuts for Fusion 360 to speed up your 3D modeling workflow
+- **[Export to Bambu Studio](docs/fusion360/export-to-bambu.md)** - Basic step-by-step workflow for exporting models from Fusion 360 to Bambu Studio for 3D printing
+- **[Export to Bambu Studio (Advanced)](docs/fusion360/export-to-bambu-advanced.md)** - Detailed workflow with advanced options and troubleshooting
+- **[Save As Mesh Dialog Settings](docs/fusion360/save-as-mesh-dialog-settings.md)** - Reference guide for optimal mesh export settings
 
 ## Quick Start
 
 ### Prerequisites
 - Python 3.11 or higher
-- Git (for cloning the repository)
+- [uv](https://github.com/astral-sh/uv) (fast Python package installer)
 
 ### Installation
 
@@ -33,26 +37,26 @@ Quick reference guides for 3D printing tools and workflows. Built with [MkDocs](
    cd kCheatSheet
    ```
 
-2. **Create virtual environment:**
+2. **Install uv** (if not already installed):
    ```bash
-   python -m venv .venv
+   # Windows (PowerShell)
+   irm https://astral.sh/uv/install.ps1 | iex
+
+   # Mac/Linux
+   curl -LsSf https://astral.sh/uv/install.sh | sh
    ```
 
-3. **Activate virtual environment:**
-   - **Windows:** `.venv\Scripts\activate`
-   - **Mac/Linux:** `source .venv/bin/activate`
-
-4. **Install dependencies:**
+3. **Install dependencies:**
    ```bash
-   pip install -r requirements.txt
+   uv sync
    ```
 
-5. **Run development server:**
+4. **Run development server:**
    ```bash
-   mkdocs serve
+   uv run mkdocs serve
    ```
 
-6. **View site:** Open [http://localhost:8000](http://localhost:8000) in your browser
+5. **View site:** Open [http://localhost:8000](http://localhost:8000) in your browser
 
 ### Adding New Cheat Sheets
 
@@ -97,36 +101,36 @@ Quick reference guides for 3D printing tools and workflows. Built with [MkDocs](
 
 ```bash
 # Run all tests
-pytest tests/ -v
+uv run pytest tests/ -v
 
 # Run with coverage
-pytest tests/ -v --cov
+uv run pytest tests/ -v --cov
 
 # Run specific test file
-pytest tests/test_site_structure.py -v
+uv run pytest tests/test_site_structure.py -v
 ```
 
 ### Code Quality
 
 ```bash
 # Format code
-ruff format .
+uv run ruff format .
 
 # Lint code
-ruff check .
+uv run ruff check .
 
 # Type checking
-mypy tests/
+uv run mypy tests/
 ```
 
 ### Building for Production
 
 ```bash
 # Build static site (output in site/ directory)
-mkdocs build --strict
+uv run mkdocs build --strict
 
 # Preview built site
-python -m http.server -d site 8000
+uv run python -m http.server -d site 8000
 ```
 
 ## Project Structure
@@ -148,7 +152,8 @@ kCheatSheet/
 │   ├── test_site_structure.py  # Contract tests
 │   └── test_build.py           # Integration tests
 ├── mkdocs.yml                  # MkDocs configuration
-├── requirements.txt            # Python dependencies
+├── pyproject.toml              # Project config & dependencies
+├── uv.lock                     # Locked dependency versions
 ├── pyproject.toml              # Tool configuration
 └── README.md                   # This file
 ```
@@ -210,7 +215,7 @@ mkdocs build --strict
 
 1. Follow [PEP 8](https://pep8.org/) style guide
 2. Add tests for new functionality
-3. Ensure all tests pass: `pytest tests/`
+3. Ensure all tests pass: `uv run pytest tests/`
 4. Format code: `ruff format .`
 5. Pass linting: `ruff check .`
 
