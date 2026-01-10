@@ -28,7 +28,7 @@ Build a static website for hosting 3D printing reference materials (cheat sheets
 This feature MUST comply with all core principles:
 
 - [x] **Code Quality Standards (I)**: Modular design planned (MkDocs plugins architecture), code review workflow via GitHub PRs, Python linting (ruff/pylint) and type checking (mypy) configured in development workflow
-- [x] **Test-Driven Development (II)**: TDD approach confirmed for custom scripts/plugins, test types: unit tests (pytest for Python utilities), integration tests (full site build verification), contract tests (markdown structure validation); 80%+ coverage target for custom code (MkDocs core is pre-tested)
+- [x] **Test-Driven Development (II)**: TDD approach confirmed for test scripts, test types: integration tests (full site build verification), contract tests (markdown structure validation); Note: No code coverage needed as this is a content-only project with no source code to test
 - [x] **User Experience Consistency (III)**: Material for MkDocs theme provides design system, accessibility built-in (WCAG 2.1 AA compliant theme), navigation patterns consistent (automatic sidebar generation), error handling via custom 404 page
 - [x] **Performance Requirements (IV)**: Response time targets met by static hosting (<100ms server response, <2s page load per spec SC-002), resource budgets: minimal (static HTML/CSS/JS only), no monitoring needed for static site (hosting platform provides basic metrics)
 
